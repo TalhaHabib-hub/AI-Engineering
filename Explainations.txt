@@ -1,0 +1,24 @@
+we ran this command :python -m  pip install -U pylint
+which commands like this :
+Start your Python program (python), tell it to run a built-in tool (-m) called the app installer (pip). Ask it to download (install) the newest version (-U) of a spell-checker for code (pylint). In short, it installs or updates a helper that spots mistakes in your Python code. 
+
+Talha sir said that we have to create a virtual environment  it gives us an isolated environment to install third-party packages, in this way our projects  can have their own dependencies, which is exactly what we want in many cases
+talha there are many ways to create a virtual environment but sir is prefering 'pipenv'.because this tool keeps our experience similar to npm. so to use it we will install pipenv with this command
+pip install pipenv
+after downloading , to create a virtual environment with this tool we ran this command
+pipenv install
+it doesn't install anything it just create a virtual environment in our computer
+so talha 2 files are created one tracks the dependencies (pipfile) other does their versions too (pipfile.log)
+
+pipenv created a virtual environment, and this environment has the address which we do need, for settings so for getting this address we just type
+pipenv --venv (C:\Users\PMYLS\.virtualenvs\AI_Engineering-sNnnQvrq)=>actually the address of the environment that is created for us.(code runners needs to know this address) otherwise it will use a wrong interpreter 
+
+to change this go to preferences setting go to workspace because we want to apply this setting only for this project not for the whole system
+
+and in json code {} ran the boilerplate of coder-runner.executorMap just write execut and enter and we can see,many settings, many rows are for many programming languages so here we are working with python in the value of python we see python -u , replaced the python with in the value with the address of the virtual environment which we just had printed (C:\Users\PMYLS\.virtualenvs\AI_Engineering-sNnnQvrq\Scripts\python.exe
+)currently this one , for linux/os \bin\python3 instead of Scripts\python also the forward slash not backward
+so what we just did is we gave exact address of python enterpreter to the code runner  we need for this project in this virtual environment
+
+vscode currently is using the wrong interpreter. I say wrong  because we just made the virtual environment  and we need to use that interpreter we just saw
+
+and talha now everything is ready for developing project
