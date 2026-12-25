@@ -21,4 +21,6 @@ so what we just did is we gave exact address of python enterpreter to the code r
 
 vscode currently is using the wrong interpreter. I say wrong  because we just made the virtual environment  and we need to use that interpreter we just saw
 
-and talha now everything is ready for developing project
+and talha now everything is ready for developing project.
+
+________________________________________________________________________________________________________________________________________________
