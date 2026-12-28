@@ -1,26 +1,145 @@
-we ran this command :python -m  pip install -U pylint
-which commands like this :
-Start your Python program (python), tell it to run a built-in tool (-m) called the app installer (pip). Ask it to download (install) the newest version (-U) of a spell-checker for code (pylint). In short, it installs or updates a helper that spots mistakes in your Python code. 
+Surve of 10 projects:
+we will work with LLMs , V.ector Databases, Embedding Models 
+libraries like langchain langraph transformers , sentence transformers.
 
-Talha sir said that we have to create a virtual environment  it gives us an isolated environment to install third-party packages, in this way our projects  can have their own dependencies, which is exactly what we want in many cases
-talha there are many ways to create a virtual environment but sir is prefering 'pipenv'.because this tool keeps our experience similar to npm. so to use it we will install pipenv with this command
+
+
+1______________first project_____________________
+we will built chatbot from scratch, we will add memory to our chatbot, streams responses token by token,and summarize a coversation every 10 messages to save tokens and reduce costs.by the end of this project i will be abble to understand how to make ai assistant for our website or business.
+
+2______________Text Classification_____________________
+we will built and AI system that can classify text. for example it can detect if a customer is happy or unhappy with a product.this is called sentitment analysis. it can also classify articles into topics like health, economics, or technology.we will do this without using an LLM. instead ,we will use natural language inference, or NLI.
+
+3_____________Embeddings and semantic search___________
+we will learn Embeddings which are one of the most important building blocks of AI Engineering. and we will use them to build a semantic search system.
+
+4_____________RAG system_________________________________
+RAG stands for Retrieval Augmented Generation, it is the most valuable skill in AI Engineering.
+
+5______________AI Agent with Tools__________________________
+we will build AI agents and we will give AI agents a set of tools, and it can use them whenever it needs to.
+
+
+6_____________Going Deeper with langchain__________________________
+first we will explain prompt  template, which can help us manage our prompts, and then we will learn about structured output, which can help us control the output of a model, we could give it a wikipedia article about a person.and the model extracts the details like the name, age , networth, occupation, wealth and other information, it returns everything in the exact format our application needs.
+
+
+7__________________Persistant Memory____________________________
+In project 7, we will take memory management to the next level, we will use check pointers to save conversations in a database.and this means each user can start a new coversation with the chatbot. and return the old ones whenerver they want.
+
+
+8______________________Middleware____________________________
+we will learn middleware, lets asks, have you ever used an AI assitant that asks for your permissions before taking certain actions?In this project you will learn how to build this kind of features using middleware.it  gives you more control over how your AI applications work.
+
+9____________________Self-Imporving Agent with LangGraph_______________
+we will explore lang graph, we will see how an agent improves its own work using a graph.here is how it works, first an  LLM  writes an article about a topic we provide, then another LLM reviews the article  and gives it a score 1 to 10, if the score is below 7, the article goes back to the first LLM and this process continues, until the articles gets  a high score
+
+
+10___________________Multi-Agent Systems______________________
+Finally, in project 10, we will explore multi-agent systems. instead of using just one agent, we will use several agents. each agent will specialize in a specific task. together they cna work on more complex problems.
+
+
+talha we took the running of code to the terminal instead of 'Output', because we can not put input in the 'Output'.
++++++++++++++++++++++++++++++++++++++
+Talha we installed python extention by microsoft and the point is that this extention uses Pylint as linter
+so we need to have to pylint (a spell-checker for code) as well
+so to do that we did this,
+We ran this command: python -m pip install -U pylint
+What it does: Start your Python program (python), and tell it to run a built-in tool (-m) called the app installer (pip). Ask it to download (install) the newest version (-U) of a spell-checker for code (pylint). In short, it installs or updates a helper that spots mistakes in your Python code.
+Talha, sir said that we have to create a virtual environment. It gives us an isolated space to install third-party packages so that each project can have its own dependencies, which is what we want in most cases.
+Talha, there are many ways to create a virtual environment, but sir prefers pipenv because it keeps our experience similar to npm. To use it, we install pipenv with this command:
+powershell
 pip install pipenv
-after downloading , to create a virtual environment with this tool we ran this command
+
+After installing it, we create a virtual environment with this command:
+powershell
 pipenv install
-it doesn't install anything it just create a virtual environment in our computer
-so talha 2 files are created one tracks the dependencies (pipfile) other does their versions too (pipfile.log)
+it doesn't installs anything it just create a virtual environment on your machine and as you can see.
+At first, it doesn't install any extra packages—it just creates a virtual environment on our computer. Talha, two files are created: one tracks the dependencies (Pipfile), and the other locks their exact versions too (Pipfile.lock).
+pipenv creates this virtual environment at a specific folder path, which we need for our editor settings. To print that path, we run:
+powershell
+pipenv --venv
 
-pipenv created a virtual environment, and this environment has the address which we do need, for settings so for getting this address we just type
-pipenv --venv (C:\Users\PMYLS\.virtualenvs\AI_Engineering-sNnnQvrq)=>actually the address of the environment that is created for us.(code runners needs to know this address) otherwise it will use a wrong interpreter 
+For us, it prints C:\Users\PMYLS\.virtualenvs\AI_Engineering-sNnnQvrq, which is the folder path of the environment created for this project. Code Runner needs to know this path; otherwise, it will use the wrong Python interpreter.
+To change this, go to Preferences > Settings and switch to the Workspace tab, because we want to apply this setting only to this project rather than the whole system.
+Inside the JSON file ({}), add the code-runner.executorMap block (just type execut and press Enter to insert the list of language entries). Many rows appear for different programming languages. Since we are working with Python, look for the "python" entry, which defaults to "python -u". Replace python with the path to the Python executable inside the virtual environment we just printed:
+text
+C:/Users/PMYLS/.virtualenvs/AI_Engineering-sNnnQvrq/Scripts/python.exe
+Use code with caution.
+Notice the forward slashes (/) instead of backslashes (\). On macOS or Linux, use /bin/python3 instead of /Scripts/python.exe.
+With that change, we gave Code Runner the exact Python interpreter inside our project's virtual environment. Without it, VS Code uses the wrong interpreter—the global one—instead of the virtual environment we just created.
+And Talha, now everything is ready to start developing the project.
+If you'd like, I can format these cleaned-up notes as a Markdown section ready to paste straight into your AI Engineering repo's README.md.
 
-to change this go to preferences setting go to workspace because we want to apply this setting only for this project not for the whole system
-
-and in json code {} ran the boilerplate of coder-runner.executorMap just write execut and enter and we can see,many settings, many rows are for many programming languages so here we are working with python in the value of python we see python -u , replaced the python with in the value with the address of the virtual environment which we just had printed (C:\Users\PMYLS\.virtualenvs\AI_Engineering-sNnnQvrq\Scripts\python.exe
-)currently this one , for linux/os \bin\python3 instead of Scripts\python also the forward slash not backward
-so what we just did is we gave exact address of python enterpreter to the code runner  we need for this project in this virtual environment
-
-vscode currently is using the wrong interpreter. I say wrong  because we just made the virtual environment  and we need to use that interpreter we just saw
-
-and talha now everything is ready for developing project.
 
 ________________________________________________________________________________________________________________________________________________
+
+ML Engineer
+
+• Builds & trains models
+• Works from scratch
+• Math-heavy & research-focused
+• Designs, trains, improves
+
+AI Engineer
+
+• Uses pre-trained models
+• Builds smarter apps
+• Integrates into real projects
+• Adds AI-powered features
+
+• Natural Language Processing (NLP): The branch of AI that helps computers read, understand, and write human language (like English or Urdu).
+• RNN (Recurrent Neural Network): An older neural network that reads a sentence one word at a time in order, which made it slow and easy to forget earlier words in long text.
+• Transformers: A newer neural network design that reads all words in a sentence at once instead of one by one, making models much faster and better at long context.
+• Attention mechanisms: The core trick inside Transformers that lets the model weigh which other words in a sentence matter most when understanding a given word (for example, linking "it" back to the right noun).
+• AI chatbots: Conversational tools built on large Transformer models that predict helpful replies word by word.
+
+
+
+1. LM (Language Model)
+
+• What it is: A foundational AI system trained to understand and predict sequences of text (like guessing the next word in a sentence).
+• Scale & Capabilities: Smaller in size and scope compared to modern models. Early versions relied on basic statistical rules or smaller neural networks.
+• Common Examples: Predictive text on smartphone keyboards, spam filters, and early models like GPT-1 or BERT.
+
+2. LLM (Large Language Model)
+
+• What it is: An advanced Language Model scaled up massively with billions or trillions of parameters and trained on vast amounts of internet text.
+• Scale & Capabilities: Capable of complex reasoning, writing essays, translating languages, summarizing documents, and writing computer code—strictly using text.
+• Common Examples: Early versions of ChatGPT (GPT-3.5), Claude, and Llama.
+
+3. LMM (Large Multimodal Model)
+
+• What it is: The next evolution beyond LLMs. While LLMs only understand text, LMMs can process, understand, and generate multiple types of media ("modalities") simultaneously—including text, images, audio, and video.
+• Scale & Capabilities: You can show an LMM a photo and ask questions about it, upload an audio clip for analysis, or generate images from a text prompt.
+• Common Examples: Gemini, GPT-4o, and Claude 3.5/3.7 Sonnet.
+
+
+
+Quesiton:-(AI Engineering) PS C:\Users\PMYLS\Desktop\AI Engineering>  why is  the folder name in the paranthesis for virtual environment inshort tell me the difference between virtual and non virtual and why my teacher is setting this
+Answere:-The (AI Engineering) in parentheses means your Python virtual environment is currently active in that PowerShell terminal. It matches your folder name because Python's venv tool defaults to naming the prompt label after the folder it was created inside (or whatever name was given when creating it, such as with venv --prompt or Conda).
+
+Virtual vs. non-virtual Python
+
+• Non-virtual (global) Python: One shared Python installation on your computer where every pip install goes into the same place for all projects.
+• Virtual environment: An isolated copy/wrapper of Python just for this project, with its own separate site-packages folder for libraries. When (AI Engineering) is active, running python or pip uses this isolated setup instead of the global one.
+
+
+Q2:-pros and cons of skiping setting up virtual environment
+Ans:-Skipping it means zero setup, one install for all folders, and saved space. Downsides: tool updates can break old lessons, setups mismatch class, cleanup gets messy, and imports fail.
+
+
+What does an LLM actually do ?At it's core and very basic, it just predicts the next word, and Talha here technically saying word, it's not quite accurate. the more precise term is token, so Talha an LLM pridects the next word then just append the next word with prediction and repeats it,so it is the basic understanding loop behind text generations. the LLM stop generations when a special tokens comes in the completion token: the answere is done, and there are many models that are built on LLM which  is made by openAI, claude by anthropic,grok by x,gemini by google, Llama by meta, mistral,deepseek ,Qwen alibaba, lets see them
+
+
+___________________________________ 
+as we orbit the plannet chatbot  and now we're approaching one of its moons. its names is huggin face, Its name is Hugging Face. In the world of AI engineering This moon is a This moon is a true landmark. A vast open harbor Of free AI models data. Stats and tools shared by a global community Almost every AI engineer docs. Here sooner or later. And on this journey, so will you. Please. Remain seated as we begin our approach. In the world of AI engineering Hugging Face is a website And about. 
+Hugging Face is an open-source AI platform and hub—like GitHub for AI—where developers share, download, and test pretrained models, datasets, and demos. Its Python libraries, like Transformers, let you run language, image, and audio models in lines of code.
+___________________________________
+
+• Model: The chef's brain that already learned how to make the dish by practicing thousands of times.
+• Libraries: The ready-made kitchen tools (like a blender or oven) that save you from building tools from scratch.
+• Parameters: All the tiny recipe tweaks inside the chef's head (how much salt, how long to cook) that decide how good the final dish tastes.
+parameters actually tells how large a model is
+
+A model is a trained AI program that makes predictions or writes text. Libraries are ready-made code toolkits, like Transformers, that load and run models without building everything from scratch. Parameters are the millions or billions of learned numbers inside a model that adjust during training and shape its answers—more parameters usually mean higher capability, memory, and cost.

@@ -1,3 +1,7 @@
+'''
+ 1. CHATBOT: Build a streaming chatbot from scratch with the Groq API. Learn tokens and tokenizers, context management, conversation summarization, token budgets and cost estimation.
+'''
+
 # This code defines a main() function and runs it only when I execute the file directly, not when another script imports it,
 # If you run this file directly, Python sets its __name__ to '__main__' , so main() runs. If another file imports it, __name__ becomes the filename instead.
 
